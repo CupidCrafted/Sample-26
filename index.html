@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cupid Crafted | Date Planner</title>
+    <style>
+        body { background-color: #fff0f3; font-family: 'Segoe UI', Arial, sans-serif; text-align: center; padding: 20px; color: #444; }
+        .container { background: white; padding: 25px; border-radius: 25px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); max-width: 420px; margin: auto; }
+        h2 { color: #ff4b5c; margin-bottom: 25px; border-bottom: 2px solid #fff0f3; padding-bottom: 10px; }
+        p { font-weight: bold; margin: 15px 0 5px 0; text-align: left; padding-left: 10px; }
+        select, textarea { width: 100%; padding: 12px; margin-bottom: 15px; border-radius: 12px; border: 1px solid #ffe4e6; background-color: #fffafa; font-size: 16px; box-sizing: border-box; }
+        button { background: linear-gradient(135deg, #ff4b5c, #ff6b81); color: white; padding: 16px; border: none; border-radius: 50px; font-size: 18px; font-weight: bold; cursor: pointer; width: 100%; margin-top: 10px; box-shadow: 0 4px 15px rgba(255, 75, 92, 0.3); }
+        button:hover { transform: scale(1.02); transition: 0.2s; }
+        #receipt { display: none; }
+        .heart-icon { font-size: 30px; margin-bottom: 10px; }
+    </style>
+</head>
+<body>
+
+    <div id="date-form" class="container">
+        <div class="heart-icon">💖</div>
+        <h2>Date Planner</h2>
+        
+        <p>1. Choose the Vibe:</p>
+        <select id="vibe">
+            <option value="Romantic 🌹">Romantic 🌹</option>
+            <option value="Adventurous 🧗">Adventurous 🧗</option>
+            <option value="Cozy & Chill ☁️">Cozy & Chill ☁️</option>
+            <option value="Funny & Playful 🤪">Funny & Playful 🤪</option>
+        </select>
+
+        <p>2. The Activity:</p>
+        <select id="activity">
+            <option value="Movie Night (Cinema/Home) 🍿">Movie Night (Cinema/Home) 🍿</option>
+            <option value="Dinner Date (Restaurant/Home) 🍝">Dinner Date (Restaurant/Home) 🍝</option>
+            <option value="Beach Hangout 🏖️">Beach Hangout 🏖️</option>
+            <option value="Outdoor Picnic 🧺">Outdoor Picnic 🧺</option>
+            <option value="Game Night 🎮">Game Night 🎮</option>
+        </select>
+
+        <p>3. The Time:</p>
+        <select id="time">
+            <option value="Morning ☀️">Morning ☀️</option>
+            <option value="Afternoon 🌤️">Afternoon 🌤️</option>
+            <option value="Sunset 🌅">Sunset 🌅</option>
+            <option value="Late Night 🌙">Late Night 🌙</option>
+        </select>
+
+        <p>4. Special Request:</p>
+        <textarea id="note" placeholder="Any specific details? (Optional)"></textarea>
+
+        <button onclick="sendOrder()">PLACE ORDER</button>
+    </div>
+
+    <div id="receipt" class="container">
+        <div style="font-size: 50px;">✅</div>
+        <h2 style="color: #2ecc71; border:none;">Order Confirmed!</h2>
+        <p style="text-align: center;">Your choices have been sent to your partner.</p>
+        <p style="text-align: center; color: #ff4b5c;">Total Price: My Endless Love</p>
+        <div style="margin-top: 20px; font-size: 20px;">🥰✨</div>
+    </div>
+
+    <script>
+        function sendOrder() {
+            // Get phone from link
+            const urlParams = new URLSearchParams(window.location.search);
+            const phone = urlParams.get('phone');
+
+            if (!phone) {
+                alert("Please use a link with a phone number (e.g., ?phone=233...)");
+                return;
+            }
+
+            // Get answers
+            const v = document.getElementById('vibe').value;
+            const a = document.getElementById('activity').value;
+            const t = document.getElementById('time').value;
+            const n = document.getElementById('note').value || "None";
+
+            // Build Message
+            const msg = "✨ *OUR PERFECT DATE ORDER* ✨\n\n" +
+                        "🌹 *Vibe:* " + v + "\n" +
+                        "🎡 *Activity:* " + a + "\n" +
+                        "⏰ *Time:* " + t + "\n" +
+                        "📝 *Note:* " + n + "\n\n" +
+                        "Powered by Cupid Crafted 💖";
+
+            // Open WhatsApp
+            const waUrl = "https://wa.me/" + phone + "?text=" + encodeURIComponent(msg);
+            window.open(waUrl, '_blank');
+
+            // Show Receipt
+            document.getElementById('date-form').style.display = 'none';
+            document.getElementById('receipt').style.display = 'block';
+        }
+    </script>
+
+</body>
+</html>
